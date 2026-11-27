@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace ToolBugFix.Patches.Foam
 {
-    [HarmonyPatch]
     internal static class CollisionPatches
     {
         [HarmonyPatch(typeof(GlueGunProjectile), nameof(GlueGunProjectile.SetLandedStatic))]

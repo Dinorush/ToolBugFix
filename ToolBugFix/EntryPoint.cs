@@ -5,7 +5,7 @@ using ToolBugFix.Dependencies;
 
 namespace ToolBugFix
 {
-    [BepInPlugin("Dinorush." + MODNAME, MODNAME, "1.0.0")]
+    [BepInPlugin("Dinorush." + MODNAME, MODNAME, "1.1.0")]
     [BepInDependency("dev.gtfomodding.gtfo-api", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(BSFDep.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(DEFDep.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]

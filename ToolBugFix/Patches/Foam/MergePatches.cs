@@ -1,12 +1,13 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
+using LevelGeneration;
 using SNetwork;
 using System;
 using System.Collections;
+using UnityEngine;
 
 namespace ToolBugFix.Patches.Foam
 {
-    [HarmonyPatch]
     internal static class MergePatches
     {
         [HarmonyPatch(typeof(GlueGunProjectile), nameof(GlueGunProjectile.SyncMergeToNothing))]
@@ -35,6 +36,16 @@ namespace ToolBugFix.Patches.Foam
             __instance.m_volumeDesc = volumeDesc;
             ProjectileManager.WantToMergeGlueToNothing(__instance.SyncID);
             return false;
+        }
+
+        [HarmonyPatch(typeof(LG_WeakDoor_Destruction), nameof(LG_WeakDoor_Destruction.AddGlue))]
+        [HarmonyPostfix]
+        private static void Post_DoorAddGlue(LG_WeakDoor_Destruction __instance, bool isNewProjectile)
+        {
+            if (!isNewProjectile) return;
+
+            float num = __instance.CalcAttachedGlueVolume();
+            __instance.OnGlueLevelUpdate.Invoke(Mathf.Min(num / RundownManager.ActiveExpeditionBalanceData.GlueVolumeForDoorGlueMaxState, 1f));
         }
 
         private static IEnumerator DecayBlob(GlueGunProjectile __instance)
